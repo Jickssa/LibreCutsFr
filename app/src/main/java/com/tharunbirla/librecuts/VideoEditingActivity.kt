@@ -337,19 +337,19 @@ class VideoEditingActivity : AppCompatActivity() {
                     },
                     onDelete = { fontItem ->
                         MaterialAlertDialogBuilder(this)
-                            .setTitle("Delete Font")
-                            .setMessage("Are you sure you want to delete '${fontItem.name}'?")
-                            .setPositiveButton("Delete") { _, _ ->
+                            .setTitle(R.string.dialog_delete_font)
+                            .setMessage(getString(R.string.dialog_delete_font_message, fontItem.name))
+                            .setPositiveButton(R.string.delete) { _, _ ->
                                 if (com.tharunbirla.librecuts.utils.FontManager.deleteCustomFont(this, fontItem.path)) {
-                                    Toast.makeText(this, "Font deleted", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(this, R.string.toast_font_deleted, Toast.LENGTH_SHORT).show()
                                     refreshFontList()
                                     textEditingToolbar?.findViewById<View>(R.id.formatSettingsContainer)?.let { setupTextFontSelector(it) }
                                     setupSubtitleFontSelector(subtitlesEditingToolbar)
                                 } else {
-                                    Toast.makeText(this, "Failed to delete font", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(this, R.string.toast_font_delete_failed, Toast.LENGTH_SHORT).show()
                                 }
                             }
-                            .setNegativeButton("Cancel", null)
+                            .setNegativeButton(R.string.cancel, null)
                             .show()
                     }
                 )
@@ -493,7 +493,7 @@ class VideoEditingActivity : AppCompatActivity() {
                         outputStream.write(json.toByteArray())
                     }
                     viewModel.markProjectSaved()
-                    Toast.makeText(this, "Project saved successfully", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, R.string.toast_project_saved, Toast.LENGTH_SHORT).show()
                     if (shouldQuitAfterSave) {
                         shouldQuitAfterSave = false
                         finish()
@@ -501,7 +501,7 @@ class VideoEditingActivity : AppCompatActivity() {
                 }
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to save project", e)
-                Toast.makeText(this, "Failed to save project", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.toast_project_save_failed, Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -514,12 +514,12 @@ class VideoEditingActivity : AppCompatActivity() {
         if (uri != null) {
             val importedFont = com.tharunbirla.librecuts.utils.FontManager.importFontFromUri(this, uri)
             if (importedFont != null) {
-                Toast.makeText(this, "Font '${importedFont.name}' imported", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.toast_font_imported, importedFont.name), Toast.LENGTH_SHORT).show()
                 textEditingToolbar?.findViewById<View>(R.id.formatSettingsContainer)?.let { setupTextFontSelector(it) }
                 setupSubtitleFontSelector(subtitlesEditingToolbar)
                 activeFontSelectionCallback?.invoke(importedFont)
             } else {
-                Toast.makeText(this, "Failed to import font file. Must be a valid .ttf or .otf", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, R.string.toast_font_import_failed, Toast.LENGTH_LONG).show()
             }
         }
     }
@@ -571,10 +571,10 @@ class VideoEditingActivity : AppCompatActivity() {
                     val canvasView = findViewById<HandwritingCanvasView>(R.id.handwritingCanvasView)
                     if (canvasView != null && !canvasView.isEmpty()) {
                         MaterialAlertDialogBuilder(this@VideoEditingActivity)
-                            .setTitle("Discard Handwriting?")
-                            .setMessage("Are you sure you want to discard your drawing?")
-                            .setPositiveButton("Discard") { _, _ -> closeHandwritingMode() }
-                            .setNegativeButton("Keep Editing", null)
+                            .setTitle(R.string.dialog_discard_handwriting)
+                            .setMessage(R.string.dialog_discard_drawing_message)
+                            .setPositiveButton(R.string.action_discard) { _, _ -> closeHandwritingMode() }
+                            .setNegativeButton(R.string.ui_keep_editing, null)
                             .show()
                     } else {
                         closeHandwritingMode()
@@ -1008,16 +1008,16 @@ class VideoEditingActivity : AppCompatActivity() {
                 }
                 toolbar.findViewById<View>(R.id.btnTextDelete)?.setBounceClickListener {
                     MaterialAlertDialogBuilder(this@VideoEditingActivity)
-                        .setTitle("Delete Text")
-                        .setMessage("Are you sure you want to delete this text overlay?")
-                        .setPositiveButton("Delete") { _, _ ->
+                        .setTitle(R.string.dialog_delete_text)
+                        .setMessage(R.string.dialog_delete_text_message)
+                        .setPositiveButton(R.string.delete) { _, _ ->
                             draggableTextOverlay?.deactivate()
                             viewModel.selectedOperationId.value?.let { id ->
                                 viewModel.removeOperation(id)
                             }
                             exitTextEditingMode()
                         }
-                        .setNegativeButton("Cancel", null)
+                        .setNegativeButton(R.string.cancel, null)
                         .show()
                 }
                 toolbar.findViewById<View>(R.id.btnTextDuplicate)?.setBounceClickListener {
@@ -1313,16 +1313,16 @@ class VideoEditingActivity : AppCompatActivity() {
                 }
                 toolbar.findViewById<View>(R.id.btnImageDelete)?.setBounceClickListener {
                     MaterialAlertDialogBuilder(this@VideoEditingActivity)
-                        .setTitle("Delete Image")
-                        .setMessage("Are you sure you want to delete this image overlay?")
-                        .setPositiveButton("Delete") { _, _ ->
+                        .setTitle(R.string.dialog_delete_image)
+                        .setMessage(R.string.dialog_delete_image_message)
+                        .setPositiveButton(R.string.delete) { _, _ ->
                             draggableImageOverlay?.deactivate()
                             viewModel.selectedOperationId.value?.let { id ->
                                 viewModel.removeOperation(id)
                             }
                             exitImageEditingMode()
                         }
-                        .setNegativeButton("Cancel", null)
+                        .setNegativeButton(R.string.cancel, null)
                         .show()
                 }
                 toolbar.findViewById<View>(R.id.btnImageDuplicate)?.setBounceClickListener {
@@ -1412,12 +1412,12 @@ class VideoEditingActivity : AppCompatActivity() {
                 }
                 toolbar.findViewById<ImageButton>(R.id.btnVideoDelete)?.setBounceClickListener {
                     MaterialAlertDialogBuilder(this@VideoEditingActivity)
-                        .setTitle("Delete Clip")
-                        .setMessage("Are you sure you want to delete this clip from the project?")
-                        .setPositiveButton("Delete") { _, _ ->
+                        .setTitle(R.string.dialog_delete_clip)
+                        .setMessage(R.string.dialog_delete_clip_message)
+                        .setPositiveButton(R.string.delete) { _, _ ->
                             deleteSelectedVideo()
                         }
-                        .setNegativeButton("Cancel", null)
+                        .setNegativeButton(R.string.cancel, null)
                         .show()
                 }
                 toolbar.findViewById<ImageButton>(R.id.btnVideoExtractAudio)?.setBounceClickListener {
@@ -1528,15 +1528,15 @@ class VideoEditingActivity : AppCompatActivity() {
                 }
                 toolbar.findViewById<ImageButton>(R.id.btnAudioDelete)?.setBounceClickListener {
                     MaterialAlertDialogBuilder(this@VideoEditingActivity)
-                        .setTitle("Delete Audio")
-                        .setMessage("Are you sure you want to delete this audio track?")
-                        .setPositiveButton("Delete") { _, _ ->
+                        .setTitle(R.string.dialog_delete_audio)
+                        .setMessage(R.string.dialog_delete_audio_message)
+                        .setPositiveButton(R.string.delete) { _, _ ->
                             viewModel.selectedOperationId.value?.let { id ->
                                 viewModel.deleteOperation(id)
                             }
                             exitAudioEditingMode()
                         }
-                        .setNegativeButton("Cancel", null)
+                        .setNegativeButton(R.string.cancel, null)
                         .show()
                 }
                 toolbar.findViewById<ImageButton>(R.id.btnAudioBeats)?.setBounceClickListener {
@@ -1557,7 +1557,7 @@ class VideoEditingActivity : AppCompatActivity() {
                         runOnUiThread {
                             if (beats.isNotEmpty()) {
                                 viewModel.updateOperation(op.copy(beats = beats))
-                                android.widget.Toast.makeText(this@VideoEditingActivity, "Found ${beats.size} beats!", android.widget.Toast.LENGTH_SHORT).show()
+                                android.widget.Toast.makeText(this@VideoEditingActivity, getString(R.string.toast_beats_found, beats.size), android.widget.Toast.LENGTH_SHORT).show()
                                 toolbar.findViewById<ImageButton>(R.id.btnAudioBeats)?.setColorFilter(getColor(R.color.colorPrimary))
                             } else {
                                 android.widget.Toast.makeText(this@VideoEditingActivity, R.string.toast_no_clear_beats_found, android.widget.Toast.LENGTH_SHORT).show()
@@ -1575,7 +1575,7 @@ class VideoEditingActivity : AppCompatActivity() {
                     
                     val color = if (newDucking) getColor(R.color.colorPrimary) else getColor(R.color.toolTextInactive)
                     toolbar.findViewById<ImageButton>(R.id.btnAudioDucking)?.setColorFilter(color)
-                    val msg = if (newDucking) "Audio ducking enabled" else "Audio ducking disabled"
+                    val msg = getString(if (newDucking) R.string.toast_audio_ducking_enabled else R.string.toast_audio_ducking_disabled)
                     android.widget.Toast.makeText(this@VideoEditingActivity, msg, android.widget.Toast.LENGTH_SHORT).show()
                 }
                 toolbar.findViewById<ImageButton>(R.id.btnAudioFade)?.setBounceClickListener {
@@ -1762,12 +1762,12 @@ class VideoEditingActivity : AppCompatActivity() {
                 }
                 toolbar.findViewById<Button>(R.id.btnDeleteSrt)?.setBounceClickListener {
                     MaterialAlertDialogBuilder(this@VideoEditingActivity)
-                        .setTitle("Delete Subtitles")
-                        .setMessage("Are you sure you want to remove the subtitles track?")
-                        .setPositiveButton("Delete") { _, _ ->
+                        .setTitle(R.string.dialog_delete_subtitles)
+                        .setMessage(R.string.dialog_delete_subtitles_message)
+                        .setPositiveButton(R.string.delete) { _, _ ->
                             removeSubtitles()
                         }
-                        .setNegativeButton("Cancel", null)
+                        .setNegativeButton(R.string.cancel, null)
                         .show()
                 }
                 toolbar.findViewById<Button>(R.id.btnSaveSubtitles)?.setBounceClickListener {
@@ -2398,14 +2398,14 @@ class VideoEditingActivity : AppCompatActivity() {
                         if (copyResult == android.view.PixelCopy.SUCCESS) {
                             saveBitmapToGallery(bitmap)
                         } else {
-                            Toast.makeText(this, "Failed to capture frame", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(this, R.string.toast_frame_capture_failed, Toast.LENGTH_SHORT).show()
                         }
                     }, android.os.Handler(android.os.Looper.getMainLooper()))
                 } catch (e: Exception) {
                     e.printStackTrace()
                     tvDuration?.visibility = durationVis
                     tvPreviewBadge?.visibility = badgeVis
-                    Toast.makeText(this, "Failed to capture frame", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, R.string.toast_frame_capture_failed, Toast.LENGTH_SHORT).show()
                 }
             } else {
                 val canvas = android.graphics.Canvas(bitmap)
@@ -2503,7 +2503,7 @@ class VideoEditingActivity : AppCompatActivity() {
             
             fos?.use {
                 bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
-                Toast.makeText(this, "Frame saved to gallery", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.toast_frame_saved_gallery, Toast.LENGTH_SHORT).show()
             }
             
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q && imageUri != null) {
@@ -2511,7 +2511,7 @@ class VideoEditingActivity : AppCompatActivity() {
             }
         } catch (e: Exception) {
             e.printStackTrace()
-            Toast.makeText(this, "Failed to save frame", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.toast_frame_save_failed, Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -2652,10 +2652,10 @@ class VideoEditingActivity : AppCompatActivity() {
         btnClose?.setBounceClickListener {
             if (!canvasView.isEmpty()) {
                 MaterialAlertDialogBuilder(this)
-                    .setTitle("Discard Handwriting?")
-                    .setMessage("Are you sure you want to discard your drawing?")
-                    .setPositiveButton("Discard") { _, _ -> closeHandwritingMode() }
-                    .setNegativeButton("Keep Editing", null)
+                    .setTitle(R.string.dialog_discard_handwriting)
+                    .setMessage(R.string.dialog_discard_drawing_message)
+                    .setPositiveButton(R.string.action_discard) { _, _ -> closeHandwritingMode() }
+                    .setNegativeButton(R.string.ui_keep_editing, null)
                     .show()
             } else {
                 closeHandwritingMode()
@@ -2731,7 +2731,7 @@ class VideoEditingActivity : AppCompatActivity() {
     private fun saveAndCommitHandwriting() {
         val canvasView = findViewById<HandwritingCanvasView>(R.id.handwritingCanvasView) ?: return
         if (canvasView.isEmpty()) {
-            Toast.makeText(this, "Scribble or draw something first!", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.toast_draw_first, Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -2748,7 +2748,7 @@ class VideoEditingActivity : AppCompatActivity() {
 
         val bitmap = canvasView.exportToBitmap(targetWidth, targetHeight)
         if (bitmap == null) {
-            Toast.makeText(this, "Failed to render drawing", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.toast_draw_render_failed, Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -2777,12 +2777,12 @@ class VideoEditingActivity : AppCompatActivity() {
 
             viewModel.addOperation(overlayOp)
             closeHandwritingMode()
-            Toast.makeText(this, "Handwriting layer added to timeline", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.toast_handwriting_layer_added, Toast.LENGTH_SHORT).show()
 
             viewModel.project.value?.let { renderTracks(it) }
 
         } catch (e: Exception) {
-            Toast.makeText(this, "Error saving handwriting: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_handwriting_save_failed, e.localizedMessage ?: ""), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -3134,7 +3134,7 @@ class VideoEditingActivity : AppCompatActivity() {
             try {
                 startActivityForResult(intent, PICK_SRT_REQUEST)
             } catch (e2: android.content.ActivityNotFoundException) {
-                Toast.makeText(this, "No app found to handle this action", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.toast_no_app_for_action, Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -3148,7 +3148,7 @@ class VideoEditingActivity : AppCompatActivity() {
         try {
             startActivityForResult(intent, PICK_BACKGROUND_IMAGE_REQUEST)
         } catch (e: Exception) {
-            Toast.makeText(this, "No app found to handle image selection", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.toast_no_app_for_image, Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -3201,7 +3201,7 @@ class VideoEditingActivity : AppCompatActivity() {
                     try {
                         startActivityForResult(intent, PICK_IMAGE_REQUEST)
                     } catch (e2: android.content.ActivityNotFoundException) {
-                        Toast.makeText(this@VideoEditingActivity, "No app found to handle this action", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this@VideoEditingActivity, R.string.toast_no_app_for_action, Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -4389,7 +4389,7 @@ class VideoEditingActivity : AppCompatActivity() {
                     try {
                         startActivityForResult(intent, PICK_VIDEO_REQUEST)
                     } catch (e2: android.content.ActivityNotFoundException) {
-                        Toast.makeText(this@VideoEditingActivity, "No app found to handle this action", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this@VideoEditingActivity, R.string.toast_no_app_for_action, Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -4446,7 +4446,7 @@ class VideoEditingActivity : AppCompatActivity() {
                 isImportLoading = true
                 showLoading("Importing media...")
                 viewModel.addMergeOperation(mergeItems)
-                Toast.makeText(this@VideoEditingActivity, "${mergeItems.size} clip(s) added to sequence", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@VideoEditingActivity, getString(R.string.toast_clips_added_sequence, mergeItems.size), Toast.LENGTH_SHORT).show()
             } else {
                 Toast.makeText(this@VideoEditingActivity, R.string.toast_failed_to_load_selected_video, Toast.LENGTH_SHORT).show()
             }
@@ -4597,7 +4597,7 @@ class VideoEditingActivity : AppCompatActivity() {
                                     cues = cues
                                 )
                             )
-                            Toast.makeText(this@VideoEditingActivity, "Subtitles added: ${cues.size} captions", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(this@VideoEditingActivity, getString(R.string.toast_subtitles_added, cues.size), Toast.LENGTH_SHORT).show()
                             updateSubtitlesUi()
                             textOverlayView?.setSubtitleCues(cues)
                         } else {
@@ -4640,7 +4640,7 @@ class VideoEditingActivity : AppCompatActivity() {
                         )
                         updateCanvasBackgroundPreview()
                     } else {
-                        Toast.makeText(this@VideoEditingActivity, "Failed to load image", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this@VideoEditingActivity, R.string.toast_image_load_failed, Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -4665,7 +4665,7 @@ class VideoEditingActivity : AppCompatActivity() {
                     try {
                         startActivityForResult(intent, PICK_AUDIO_REQUEST)
                     } catch (e2: android.content.ActivityNotFoundException) {
-                        Toast.makeText(this@VideoEditingActivity, "No app found to handle this action", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this@VideoEditingActivity, R.string.toast_no_app_for_action, Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -4714,7 +4714,7 @@ class VideoEditingActivity : AppCompatActivity() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (androidx.core.content.ContextCompat.checkSelfPermission(this, android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
                 androidx.core.app.ActivityCompat.requestPermissions(this, arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 101)
-                android.widget.Toast.makeText(this, "Please grant notification permission and try exporting again.", android.widget.Toast.LENGTH_LONG).show()
+                android.widget.Toast.makeText(this, R.string.toast_notification_permission_required, android.widget.Toast.LENGTH_LONG).show()
                 return
             }
         }
@@ -4805,7 +4805,7 @@ class VideoEditingActivity : AppCompatActivity() {
                     startService(intent)
                 }
                 
-                Toast.makeText(this@VideoEditingActivity, "Export started in background...", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@VideoEditingActivity, R.string.toast_export_started_background, Toast.LENGTH_SHORT).show()
 
             } catch (e: Exception) {
                 tempOutputFile?.let { if (it.exists()) it.delete() }
@@ -5105,7 +5105,7 @@ class VideoEditingActivity : AppCompatActivity() {
                 }
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to load project", e)
-                Toast.makeText(this, "Failed to load project", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.toast_project_load_failed, Toast.LENGTH_SHORT).show()
             }
         } else {
             videoUri = intent.getParcelableExtra("VIDEO_URI")
@@ -8057,7 +8057,7 @@ class VideoEditingActivity : AppCompatActivity() {
 
         btnEyedropper.setBounceClickListener {
             bottomSheet.hide()
-            Toast.makeText(this@VideoEditingActivity, "Tap a color on the image to pick it", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this@VideoEditingActivity, R.string.toast_pick_color_instruction, Toast.LENGTH_SHORT).show()
             draggableImageOverlay?.isColorPickingMode = true
             draggableImageOverlay?.onColorPicked = { hex ->
                 selectedColor = hex
