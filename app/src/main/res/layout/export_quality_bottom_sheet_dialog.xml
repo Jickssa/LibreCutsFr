@@ -52,7 +52,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Resolution"
+            android:text="@string/ui_resolution"
             android:textColor="@color/textColor"
             android:textSize="14sp"
             android:fontFamily="sans-serif-medium"
@@ -121,7 +121,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Frame Rate (FPS)"
+            android:text="@string/ui_frame_rate"
             android:textColor="@color/textColor"
             android:textSize="14sp"
             android:fontFamily="sans-serif-medium"
@@ -184,7 +184,7 @@
             android:id="@+id/switchAudioOnly"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Export as Audio Only (MP3)"
+            android:text="@string/ui_export_audio_only"
             android:textColor="@color/textColor"
             android:fontFamily="sans-serif-medium"
             android:layout_marginBottom="16dp" />
@@ -257,7 +257,7 @@
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:layout_marginTop="16dp"
-            android:text="Save Project (.lcprj)"
+            android:text="@string/ui_save_project"
             android:textColor="@color/onPrimaryContainer"
             android:backgroundTint="@color/colorPrimary"
             app:cornerRadius="12dp"
