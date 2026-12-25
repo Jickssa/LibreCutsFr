@@ -64,7 +64,7 @@
             android:id="@+id/tvTransitionDurationValue"
             android:layout_width="48dp"
             android:layout_height="wrap_content"
-            android:text="@string/1,0 s"
+            android:text="@string/ui_transition_duration_sample"
             android:textColor="@color/textColor"
             android:textSize="14sp"
             android:gravity="end"
