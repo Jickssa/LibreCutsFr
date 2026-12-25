@@ -3689,7 +3689,7 @@ class VideoEditingActivity : AppCompatActivity() {
         tvFadeOutValue.text = String.format(java.util.Locale.US, "%.1fs", initFadeOutSec)
 
         fadeInSlider.addOnChangeListener { _, value, _ ->
-            tvFadeInValue.text = String.format(java.util.Locale.US, "%.1fs", value)
+            tvFadeInValue.text = String.format(java.util.Locale.FRANCE, "%.1f s", value)
             if (clipDurMs > 0 && value + fadeOutSlider.value > clipDurMs / 1000f) {
                 val newOut = (clipDurMs / 1000f - value).coerceAtLeast(0f).coerceAtMost(fadeOutSlider.valueTo)
                 fadeOutSlider.value = newOut
@@ -3698,7 +3698,7 @@ class VideoEditingActivity : AppCompatActivity() {
         }
 
         fadeOutSlider.addOnChangeListener { _, value, _ ->
-            tvFadeOutValue.text = String.format(java.util.Locale.US, "%.1fs", value)
+            tvFadeOutValue.text = String.format(java.util.Locale.FRANCE, "%.1f s", value)
             if (clipDurMs > 0 && value + fadeInSlider.value > clipDurMs / 1000f) {
                 val newIn = (clipDurMs / 1000f - value).coerceAtLeast(0f).coerceAtMost(fadeInSlider.valueTo)
                 fadeInSlider.value = newIn
@@ -6794,15 +6794,15 @@ class VideoEditingActivity : AppCompatActivity() {
         var activeFilterName = existingOp?.filterName ?: "none"
 
         val filters = listOf(
-            Pair("none", "None"),
-            Pair("vintage", "Vintage"),
-            Pair("warm", "Warm"),
-            Pair("cool", "Cool"),
-            Pair("contrast", "Contrast"),
-            Pair("monochrome", "B&W"),
-            Pair("vignette", "Vignette"),
-            Pair("negative", "Negative"),
-            Pair("crossprocess", "Cross P")
+            Pair("none", getString(R.string.ui_filter_none)),
+            Pair("vintage", getString(R.string.ui_filter_vintage)),
+            Pair("warm", getString(R.string.ui_filter_warm)),
+            Pair("cool", getString(R.string.ui_filter_cool)),
+            Pair("contrast", getString(R.string.ui_filter_contrast)),
+            Pair("monochrome", getString(R.string.ui_filter_bw)),
+            Pair("vignette", getString(R.string.ui_filter_vignette)),
+            Pair("negative", getString(R.string.ui_filter_negative)),
+            Pair("crossprocess", getString(R.string.ui_filter_cross_process))
         )
 
         val itemBgs = mutableMapOf<String, FrameLayout>()
@@ -6913,38 +6913,38 @@ class VideoEditingActivity : AppCompatActivity() {
 
         val durationSec = (activeDurationMs / 1000.0f).coerceIn(0.1f, 3.0f)
         sliderDuration?.value = (Math.round(durationSec * 10f) / 10f).coerceIn(0.1f, 3.0f)
-        tvDurationVal?.text = String.format(java.util.Locale.US, "%.1fs", durationSec)
+        tvDurationVal?.text = String.format(java.util.Locale.FRANCE, "%.1f s", durationSec)
 
         sliderDuration?.addOnChangeListener { _, value, fromUser ->
             activeDurationMs = (value * 1000f).toLong()
-            tvDurationVal?.text = String.format(java.util.Locale.US, "%.1fs", value)
+            tvDurationVal?.text = String.format(java.util.Locale.FRANCE, "%.1f s", value)
             if (fromUser && activeTransitionType != "none") {
                 applyTransitionToIndex(transitionIndex, activeTransitionType, activeDurationMs)
             }
         }
 
         val transitions = listOf(
-            Pair("none", "None"),
-            Pair("fade", "Fade"),
-            Pair("fadeblack", "Fade Black"),
-            Pair("fadewhite", "Fade White"),
-            Pair("dissolve", "Dissolve"),
-            Pair("wipeleft", "Wipe L"),
-            Pair("wiperight", "Wipe R"),
-            Pair("wipeup", "Wipe Up"),
-            Pair("wipedown", "Wipe Down"),
-            Pair("slideleft", "Slide L"),
-            Pair("slideright", "Slide R"),
-            Pair("slideup", "Slide Up"),
-            Pair("slidedown", "Slide Down"),
-            Pair("coverleft", "Cover L"),
-            Pair("coverright", "Cover R"),
-            Pair("circlecrop", "Circle"),
-            Pair("rectcrop", "Box"),
-            Pair("zoomin", "Zoom In"),
-            Pair("pixelize", "Pixelize"),
-            Pair("hlslice", "H-Slice"),
-            Pair("vuslice", "V-Slice")
+            Pair("none", getString(R.string.ui_transition_none)),
+            Pair("fade", getString(R.string.ui_transition_fade)),
+            Pair("fadeblack", getString(R.string.ui_transition_fade_black)),
+            Pair("fadewhite", getString(R.string.ui_transition_fade_white)),
+            Pair("dissolve", getString(R.string.ui_transition_dissolve)),
+            Pair("wipeleft", getString(R.string.ui_transition_wipe_left)),
+            Pair("wiperight", getString(R.string.ui_transition_wipe_right)),
+            Pair("wipeup", getString(R.string.ui_transition_wipe_up)),
+            Pair("wipedown", getString(R.string.ui_transition_wipe_down)),
+            Pair("slideleft", getString(R.string.ui_transition_slide_left)),
+            Pair("slideright", getString(R.string.ui_transition_slide_right)),
+            Pair("slideup", getString(R.string.ui_transition_slide_up)),
+            Pair("slidedown", getString(R.string.ui_transition_slide_down)),
+            Pair("coverleft", getString(R.string.ui_transition_cover_left)),
+            Pair("coverright", getString(R.string.ui_transition_cover_right)),
+            Pair("circlecrop", getString(R.string.ui_transition_circle)),
+            Pair("rectcrop", getString(R.string.ui_transition_box)),
+            Pair("zoomin", getString(R.string.ui_transition_zoom_in)),
+            Pair("pixelize", getString(R.string.ui_transition_pixelize)),
+            Pair("hlslice", getString(R.string.ui_transition_h_slice)),
+            Pair("vuslice", getString(R.string.ui_transition_v_slice))
         )
 
         val itemBgs = mutableMapOf<String, FrameLayout>()
@@ -7746,16 +7746,16 @@ class VideoEditingActivity : AppCompatActivity() {
         var selectedOptionId = "brightness" // Default selection
 
         val options = listOf(
-            Pair("reset", "Reset All"),
-            Pair("brightness", "Brightness"),
-            Pair("contrast", "Contrast"),
-            Pair("warmth", "Warmth"),
-            Pair("shadow", "Shadow"),
-            Pair("highlights", "Highlights"),
-            Pair("saturation", "Saturation"),
-            Pair("exposure", "Exposure"),
-            Pair("sharpen", "Sharpen"),
-            Pair("vignette", "Vignette")
+            Pair("reset", getString(R.string.ui_reset_all)),
+            Pair("brightness", getString(R.string.ui_adjust_brightness)),
+            Pair("contrast", getString(R.string.ui_adjust_contrast)),
+            Pair("warmth", getString(R.string.ui_adjust_warmth)),
+            Pair("shadow", getString(R.string.ui_adjust_shadows)),
+            Pair("highlights", getString(R.string.ui_adjust_highlights)),
+            Pair("saturation", getString(R.string.ui_adjust_saturation)),
+            Pair("exposure", getString(R.string.ui_adjust_exposure)),
+            Pair("sharpen", getString(R.string.ui_adjust_sharpen)),
+            Pair("vignette", getString(R.string.ui_adjust_vignette))
         )
 
         val itemBgs = mutableMapOf<String, FrameLayout>()
@@ -7807,7 +7807,8 @@ class VideoEditingActivity : AppCompatActivity() {
                 slider.visibility = View.VISIBLE
                 val currentVal = getValForOption(selectedOptionId)
                 slider.value = currentVal.toFloat()
-                valueLabel.text = "${selectedOptionId.replaceFirstChar { it.uppercase() }}: $currentVal"
+                val selectedLabel = options.firstOrNull { it.first == selectedOptionId }?.second ?: selectedOptionId
+                valueLabel.text = "$selectedLabel: $currentVal"
             }
         }
 
