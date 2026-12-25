@@ -10,7 +10,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Chroma Key"
+        android:text="@string/ui_chroma_key"
         android:textSize="18sp"
         android:textStyle="bold"
         android:textColor="@color/textColor"
@@ -27,7 +27,7 @@
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="wrap_content"
-            android:text="Key Color"
+            android:text="@string/ui_key_color"
             android:textColor="@color/textColor"
             android:textStyle="bold"/>
 
@@ -70,7 +70,7 @@
         <TextView
             android:layout_width="60dp"
             android:layout_height="wrap_content"
-            android:text="Intensity"
+            android:text="@string/ui_intensity"
             android:textColor="@color/textColor"
             android:textSize="12sp" />
 
@@ -99,7 +99,7 @@
             style="@style/Widget.MaterialComponents.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Clear"
+            android:text="@string/str_clear"
             android:textColor="#F44336" />
 
         <Button
@@ -107,7 +107,7 @@
             style="@style/Widget.MaterialComponents.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Apply"
+            android:text="@string/ui_apply"
             android:textColor="@color/colorPrimary" />
     </LinearLayout>
 
