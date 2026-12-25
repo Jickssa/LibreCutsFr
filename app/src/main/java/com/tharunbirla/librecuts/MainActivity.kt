@@ -519,7 +519,7 @@ class MainActivity : AppCompatActivity() {
             val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
             startActivity(intent)
         } catch (e: Exception) {
-            showToast("Unable to open link")
+            showToast(getString(R.string.toast_open_link_failed))
         }
     }
 
@@ -643,7 +643,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun checkForUpdates() {
-        showToast("Checking for updates in browser...")
+        showToast(getString(R.string.toast_checking_updates_browser))
         openUrl("https://github.com/tharunbirla/LibreCuts/releases/latest")
     }
 }
