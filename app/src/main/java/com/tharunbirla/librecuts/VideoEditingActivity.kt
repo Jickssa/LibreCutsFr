@@ -392,7 +392,7 @@ class VideoEditingActivity : AppCompatActivity() {
         override fun onBindViewHolder(holder: FontViewHolder, position: Int) {
             val font = fonts[position]
             holder.tvName.text = font.name
-            holder.tvPreview.text = "Aa The quick brown fox 123"
+            holder.tvPreview.text = getString(R.string.ui_font_preview_sample)
             if (font.typeface != null) {
                 holder.tvPreview.typeface = font.typeface
             } else {
@@ -401,7 +401,7 @@ class VideoEditingActivity : AppCompatActivity() {
 
             if (font.isCustom) {
                 holder.tvBadge.visibility = View.VISIBLE
-                holder.tvBadge.text = "Custom"
+                holder.tvBadge.text = getString(R.string.ui_custom)
                 holder.btnDelete.visibility = View.VISIBLE
                 holder.btnDelete.setOnClickListener { onDelete(font) }
             } else {
