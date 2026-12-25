@@ -240,7 +240,7 @@ class MainActivity : AppCompatActivity() {
             val pInfo = packageManager.getPackageInfo(packageName, 0)
             binding.tvAboutVersion.text = "v${pInfo.versionName}"
         } catch (e: Exception) {
-            binding.tvAboutVersion.text = "v1.0-beta5"
+            binding.tvAboutVersion.text = "v1.0-beta7"
         }
 
         // Setup GitHub and Translation button listeners
@@ -608,9 +608,9 @@ class MainActivity : AppCompatActivity() {
         val tvVersion = view.findViewById<TextView>(R.id.tvOnboardingVersion)
         try {
             val pInfo = packageManager.getPackageInfo(packageName, 0)
-            tvVersion.text = "Version ${pInfo.versionName}"
+            tvVersion.text = getString(R.string.ui_version_number, pInfo.versionName)
         } catch (e: Exception) {
-            tvVersion.text = "Version 1.0-beta4"
+            tvVersion.text = getString(R.string.ui_version_number, "1.0-beta7")
         }
 
         view.findViewById<View>(R.id.layoutStarGithub)?.setBounceClickListener {
