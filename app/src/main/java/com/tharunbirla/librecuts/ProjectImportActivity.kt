@@ -258,8 +258,8 @@ class ProjectImportActivity : AppCompatActivity() {
         val totalMs = primaryDur + mergeDur
 
         val formattedDur = formatDuration(totalMs).ifEmpty { "0.0s" }
-        tvProjectDuration.text = "$formattedDur Total"
-        tvProjectClipsCount.text = "${dependencies.size} clips"
+        tvProjectDuration.text = getString(R.string.ui_project_total_duration, formattedDur)
+        tvProjectClipsCount.text = getString(R.string.ui_project_clip_count, dependencies.size)
     }
 
     private fun getMediaDurationMs(uri: Uri?): Long {
@@ -431,7 +431,7 @@ class ProjectImportActivity : AppCompatActivity() {
 
         if (missingCount == 0) {
             tvOverallProgress.setTextColor(ContextCompat.getColor(this, R.color.colorSecondary))
-            tvProjectStatus.text = "All files found. Ready to edit."
+            tvProjectStatus.text = getString(R.string.ui_all_files_ready)
             tvProjectStatus.setTextColor(ContextCompat.getColor(this, R.color.colorSecondary))
             
             btnNext.isEnabled = true
@@ -439,7 +439,7 @@ class ProjectImportActivity : AppCompatActivity() {
             btnNext.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(this, R.color.colorPrimary))
         } else {
             tvOverallProgress.setTextColor(ContextCompat.getColor(this, R.color.colorPrimary))
-            tvProjectStatus.text = "$missingCount file(s) missing. Tap clips below to replace."
+            tvProjectStatus.text = getString(R.string.ui_missing_files, missingCount)
             tvProjectStatus.setTextColor(ContextCompat.getColor(this, R.color.colorPrimary))
             
             btnNext.isEnabled = false
