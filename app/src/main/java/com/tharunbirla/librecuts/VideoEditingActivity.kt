@@ -2963,7 +2963,7 @@ class VideoEditingActivity : AppCompatActivity() {
                     }
                     
                     isRecordingVoiceOver = true
-                    tvStatus.text = "Recording... Tap to stop"
+                    tvStatus.text = getString(R.string.ui_recording_tap_stop)
                     btnToggle.backgroundTintList = android.content.res.ColorStateList.valueOf(android.graphics.Color.parseColor("#FF4081"))
                     
                     rippleAnimator.start()
@@ -3005,7 +3005,7 @@ class VideoEditingActivity : AppCompatActivity() {
                     btnPlayPause.setImageResource(R.drawable.ic_play_24)
                 }
                 
-                tvStatus.text = "Tap to start recording"
+                tvStatus.text = getString(R.string.ui_tap_start_recording)
                 btnToggle.backgroundTintList = null // Reset tint
                 
                 // Add to audio layer
@@ -3634,7 +3634,7 @@ class VideoEditingActivity : AppCompatActivity() {
                 }
             } else {
                 trimTrack?.setRange(maxMs, 0, maxMs)
-                tvTrimValue?.text = "Unknown duration"
+                tvTrimValue?.text = getString(R.string.ui_unknown_duration)
             }
         }
         if (::player.isInitialized && player.isPlaying) {
@@ -5060,7 +5060,7 @@ class VideoEditingActivity : AppCompatActivity() {
             titleView.text = displayName
             pathView.text = customUri.path ?: customUriString
         } else {
-            titleView.text = "LibreCuts (Default)"
+            titleView.text = getString(R.string.ui_librecuts_default)
             pathView.text = if (isAudioOnly) "Music/LibreCuts" else "Movies/LibreCuts"
         }
     }
@@ -6776,10 +6776,10 @@ class VideoEditingActivity : AppCompatActivity() {
         
         if (isMuted) {
             btnMute?.setImageResource(R.drawable.ic_volume_off_24)
-            tvMuteLabel?.text = "Unmute"
+            tvMuteLabel?.text = getString(R.string.ui_unmute)
         } else {
             btnMute?.setImageResource(R.drawable.ic_volume_up_24)
-            tvMuteLabel?.text = "Mute"
+            tvMuteLabel?.text = getString(R.string.ui_mute)
         }
     }
 
@@ -7802,7 +7802,7 @@ class VideoEditingActivity : AppCompatActivity() {
         fun updateSliderForSelection() {
             if (selectedOptionId == "reset") {
                 slider.visibility = View.INVISIBLE
-                valueLabel.text = "Reset All"
+                valueLabel.text = getString(R.string.ui_reset_all)
             } else {
                 slider.visibility = View.VISIBLE
                 val currentVal = getValForOption(selectedOptionId)
@@ -8159,7 +8159,7 @@ class VideoEditingActivity : AppCompatActivity() {
         val toolbar = keyframeEditingToolbar ?: return
         toolbar.visibility = View.VISIBLE
         
-        toolbar.findViewById<Button>(R.id.btnKeyframeProperty)?.text = "Position"
+        toolbar.findViewById<Button>(R.id.btnKeyframeProperty)?.text = getString(R.string.ui_position)
         toolbar.findViewById<View>(R.id.layoutKeyframeSlider)?.visibility = View.GONE
         
         // Seek to overlay start position
