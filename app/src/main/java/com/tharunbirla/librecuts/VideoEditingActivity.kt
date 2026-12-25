@@ -1502,7 +1502,7 @@ class VideoEditingActivity : AppCompatActivity() {
                 
                 slider?.addOnChangeListener { _, value, _ ->
                     val roundedValue = String.format(java.util.Locale.US, "%.1f", value).toFloat()
-                    tvCustomSpeed?.text = "${roundedValue}x"
+                    tvCustomSpeed?.text = String.format(java.util.Locale.getDefault(), "%.1f×", roundedValue)
                 }
 
                 slider?.addOnSliderTouchListener(object : com.google.android.material.slider.Slider.OnSliderTouchListener {
@@ -7885,7 +7885,8 @@ class VideoEditingActivity : AppCompatActivity() {
                     else -> localAdjust
                 }
 
-                valueLabel.text = "${selectedOptionId.replaceFirstChar { it.uppercase() }}: $intVal"
+                val selectedLabel = options.firstOrNull { it.first == selectedOptionId }?.second ?: selectedOptionId
+                valueLabel.text = "$selectedLabel: $intVal"
                 
                 viewModel.setAdjust(
                     index = clipIndex,
