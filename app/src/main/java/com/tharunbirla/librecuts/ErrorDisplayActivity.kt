@@ -51,11 +51,11 @@ class ErrorDisplayActivity : AppCompatActivity() {
         """.trimIndent()
 
         // Bind Views
-        findViewById<TextView>(R.id.tvErrorCode).text = "Error Code: $errorCode"
+        findViewById<TextView>(R.id.tvErrorCode).text = getString(R.string.ui_error_code_dynamic, errorCode)
         findViewById<TextView>(R.id.tvErrorDescription).text = errorDesc
-        findViewById<TextView>(R.id.tvAppVersion).text = "App Version: $appVersion"
-        findViewById<TextView>(R.id.tvDeviceModel).text = "Device: ${Build.MANUFACTURER} ${Build.MODEL}"
-        findViewById<TextView>(R.id.tvAndroidVersion).text = "Android Version: ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})"
+        findViewById<TextView>(R.id.tvAppVersion).text = getString(R.string.ui_app_version_dynamic, appVersion)
+        findViewById<TextView>(R.id.tvDeviceModel).text = getString(R.string.ui_device_dynamic, "${Build.MANUFACTURER} ${Build.MODEL}")
+        findViewById<TextView>(R.id.tvAndroidVersion).text = getString(R.string.ui_android_version_dynamic, Build.VERSION.RELEASE, Build.VERSION.SDK_INT)
         findViewById<TextView>(R.id.tvErrorLog).text = errorLog
 
         findViewById<ImageButton>(R.id.btnBack).setOnClickListener {
@@ -94,9 +94,9 @@ class ErrorDisplayActivity : AppCompatActivity() {
             val url = "https://github.com/tharunbirla/librecuts/issues/new?title=$issueTitle&body=$issueBody"
             try {
                 startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-                Toast.makeText(this, "Full crash log copied to clipboard!", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, R.string.toast_full_log_copied, Toast.LENGTH_LONG).show()
             } catch (e: Exception) {
-                Toast.makeText(this, "Could not open browser. Log copied to clipboard.", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, R.string.toast_browser_open_failed_log_copied, Toast.LENGTH_LONG).show()
             }
         }
 

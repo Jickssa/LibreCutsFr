@@ -17,7 +17,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Video Masking"
+            android:text="@string/ui_video_masking"
             android:textColor="@color/textColor"
             android:textSize="18sp"
             android:fontFamily="sans-serif-medium"
@@ -30,7 +30,7 @@
             android:layout_height="wrap_content"
             android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
-            android:text="Invert"
+            android:text="@string/ui_invert"
             android:textSize="13sp"
             android:textColor="@color/textColor"
             android:fontFamily="sans-serif-medium" />
@@ -78,7 +78,7 @@
                     android:id="@+id/txtMaskNone"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="None"
+                    android:text="@string/str_none"
                     android:textSize="11sp"
                     android:textColor="@color/textColor"
                     android:layout_marginTop="6dp" />
@@ -112,7 +112,7 @@
                     android:id="@+id/txtMaskSplit"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Split"
+                    android:text="@string/split"
                     android:textSize="11sp"
                     android:textColor="@color/textColor"
                     android:layout_marginTop="6dp" />
@@ -146,7 +146,7 @@
                     android:id="@+id/txtMaskShutter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Shutter"
+                    android:text="@string/ui_shutter"
                     android:textSize="11sp"
                     android:textColor="@color/textColor"
                     android:layout_marginTop="6dp" />
@@ -180,7 +180,7 @@
                     android:id="@+id/txtMaskEllipse"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Ellipse"
+                    android:text="@string/ui_ellipse"
                     android:textSize="11sp"
                     android:textColor="@color/textColor"
                     android:layout_marginTop="6dp" />
@@ -214,7 +214,7 @@
                     android:id="@+id/txtMaskRectangle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Rectangle"
+                    android:text="@string/ui_rectangle"
                     android:textSize="11sp"
                     android:textColor="@color/textColor"
                     android:layout_marginTop="6dp" />
@@ -248,7 +248,7 @@
                     android:id="@+id/txtMaskHeart"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Heart"
+                    android:text="@string/ui_heart"
                     android:textSize="11sp"
                     android:textColor="@color/textColor"
                     android:layout_marginTop="6dp" />
@@ -282,7 +282,7 @@
                     android:id="@+id/txtMaskStar"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Star"
+                    android:text="@string/ui_star"
                     android:textSize="11sp"
                     android:textColor="@color/textColor"
                     android:layout_marginTop="6dp" />
@@ -311,7 +311,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Feathering"
+                android:text="@string/ui_feathering"
                 android:textSize="12sp"
                 android:textColor="@color/textColor"
                 android:fontFamily="sans-serif-medium" />
@@ -350,7 +350,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Size / Scale"
+                android:text="@string/ui_size_scale"
                 android:textSize="12sp"
                 android:textColor="@color/textColor"
                 android:fontFamily="sans-serif-medium" />
@@ -390,7 +390,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Rotation Angle"
+                android:text="@string/ui_rotation_angle"
                 android:textSize="12sp"
                 android:textColor="@color/textColor"
                 android:fontFamily="sans-serif-medium" />
@@ -408,7 +408,7 @@
                 android:id="@+id/btnResetRotation"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Reset Angle"
+                android:text="@string/ui_reset_angle"
                 android:textSize="11sp"
                 android:textColor="@color/toolTextInactive"
                 android:fontFamily="sans-serif-medium"
@@ -442,7 +442,7 @@
             android:layout_width="wrap_content"
             android:layout_height="40dp"
             android:layout_alignParentStart="true"
-            android:text="Reset All"
+            android:text="@string/ui_reset_all"
             android:textColor="@color/colorPrimary"
             app:strokeColor="@color/colorPrimary"
             app:strokeWidth="1.5dp"

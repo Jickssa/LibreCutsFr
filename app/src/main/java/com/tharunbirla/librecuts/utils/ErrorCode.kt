@@ -1,10 +1,12 @@
 package com.tharunbirla.librecuts.utils
 
-enum class ErrorCode(val code: String, val description: String) {
-    FFMPEG_EXECUTION_FAILED("LC-101", "FFmpeg failed to process the video."),
-    FONT_MISSING("LC-102", "Font file could not be loaded from assets."),
-    FILE_NOT_FOUND("LC-201", "Source video file is missing or inaccessible."),
-    GALLERY_SAVE_FAILED("LC-202", "Could not save the processed video to the gallery."),
-    OUT_OF_MEMORY("LC-301", "The app ran out of memory while processing frames."),
-    UNEXPECTED_CRASH("LC-500", "An unexpected application error occurred.")
+import com.tharunbirla.librecuts.R
+
+enum class ErrorCode(val code: String, val descriptionRes: Int) {
+    FFMPEG_EXECUTION_FAILED("LC-101", R.string.error_ffmpeg_failed),
+    FONT_MISSING("LC-102", R.string.error_font_missing),
+    FILE_NOT_FOUND("LC-201", R.string.error_file_missing),
+    GALLERY_SAVE_FAILED("LC-202", R.string.error_gallery_save),
+    OUT_OF_MEMORY("LC-301", R.string.error_out_of_memory),
+    UNEXPECTED_CRASH("LC-500", R.string.error_unexpected_crash)
 }

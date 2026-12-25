@@ -240,7 +240,7 @@ class MainActivity : AppCompatActivity() {
             val pInfo = packageManager.getPackageInfo(packageName, 0)
             binding.tvAboutVersion.text = "v${pInfo.versionName}"
         } catch (e: Exception) {
-            binding.tvAboutVersion.text = "v1.0-beta5"
+            binding.tvAboutVersion.text = "v1.0-beta7"
         }
 
         // Setup GitHub and Translation button listeners
@@ -333,7 +333,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         if (tags.isEmpty()) {
-            tags.addAll(listOf("en", "de", "et", "sk", "pt-BR"))
+            tags.addAll(listOf("en", "de", "et", "sk", "pt-BR", "fr"))
         }
 
         val items = tags.map { tag ->
@@ -519,7 +519,7 @@ class MainActivity : AppCompatActivity() {
             val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
             startActivity(intent)
         } catch (e: Exception) {
-            showToast("Unable to open link")
+            showToast(getString(R.string.toast_open_link_failed))
         }
     }
 
@@ -608,9 +608,9 @@ class MainActivity : AppCompatActivity() {
         val tvVersion = view.findViewById<TextView>(R.id.tvOnboardingVersion)
         try {
             val pInfo = packageManager.getPackageInfo(packageName, 0)
-            tvVersion.text = "Version ${pInfo.versionName}"
+            tvVersion.text = getString(R.string.ui_version_number, pInfo.versionName)
         } catch (e: Exception) {
-            tvVersion.text = "Version 1.0-beta4"
+            tvVersion.text = getString(R.string.ui_version_number, "1.0-beta7")
         }
 
         view.findViewById<View>(R.id.layoutStarGithub)?.setBounceClickListener {
@@ -643,7 +643,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun checkForUpdates() {
-        showToast("Checking for updates in browser...")
+        showToast(getString(R.string.toast_checking_updates_browser))
         openUrl("https://github.com/tharunbirla/LibreCuts/releases/latest")
     }
 }

@@ -41,7 +41,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginHorizontal="8dp"
-                android:text="Position"
+                android:text="@string/ui_position"
                 android:textColor="@color/textColor"
                 android:fontFamily="sans-serif-medium"
                 android:textSize="15sp"
@@ -91,7 +91,7 @@
                     android:id="@+id/tvSliderLabel"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Opacity"
+                    android:text="@string/ui_opacity"
                     android:textColor="@color/textColor"
                     android:textSize="12sp" />
 

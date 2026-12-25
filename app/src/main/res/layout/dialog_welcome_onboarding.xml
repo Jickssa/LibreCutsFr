@@ -34,7 +34,7 @@
                     android:layout_width="72dp"
                     android:layout_height="72dp"
                     android:src="@mipmap/ic_launcher"
-                    android:contentDescription="LibreCuts App Icon" />
+                    android:contentDescription="@string/ui_app_icon_description" />
 
                 <TextView
                     android:id="@+id/tvOnboardingTitle"

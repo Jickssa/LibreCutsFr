@@ -27,7 +27,7 @@
             android:src="@drawable/ic_close_24"
             android:padding="8dp"
             android:scaleType="fitCenter"
-            android:contentDescription="Cancel"
+            android:contentDescription="@string/cancel"
             app:tint="@color/textColor" />
 
         <TextView
@@ -52,7 +52,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:padding="8dp"
             android:scaleType="fitCenter"
-            android:contentDescription="Undo"
+            android:contentDescription="@string/ui_undo"
             android:layout_marginEnd="4dp"
             android:alpha="0.5"
             android:enabled="false"
@@ -66,7 +66,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:padding="8dp"
             android:scaleType="fitCenter"
-            android:contentDescription="Redo"
+            android:contentDescription="@string/ui_redo"
             android:layout_marginEnd="4dp"
             android:alpha="0.5"
             android:enabled="false"
@@ -80,7 +80,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:padding="8dp"
             android:scaleType="fitCenter"
-            android:contentDescription="Clear Canvas"
+            android:contentDescription="@string/ui_clear_canvas"
             android:layout_marginEnd="12dp"
             app:tint="@color/textColor" />
 
@@ -92,7 +92,7 @@
             android:src="@drawable/ic_check_24"
             android:padding="8dp"
             android:scaleType="fitCenter"
-            android:contentDescription="Done"
+            android:contentDescription="@string/done"
             app:tint="@color/onPrimaryContainer" />
 
     </LinearLayout>

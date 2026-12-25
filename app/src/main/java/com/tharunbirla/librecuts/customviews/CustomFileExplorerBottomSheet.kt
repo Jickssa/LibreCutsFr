@@ -166,7 +166,7 @@ class CustomFileExplorerBottomSheet : BottomSheetDialogFragment() {
                         file = file,
                         isDirectory = true,
                         displayName = file.name,
-                        subtext = "$childCount items",
+                        subtext = getString(R.string.ui_items_count, childCount),
                         uri = Uri.fromFile(file)
                     )
                 )
