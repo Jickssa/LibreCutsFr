@@ -401,4 +401,11 @@
     <string name="ui_transition_pixelize">Pixellisation</string>
     <string name="ui_transition_h_slice">Découpe horizontale</string>
     <string name="ui_transition_v_slice">Découpe verticale</string>
+    <string name="ui_dcim">DCIM</string>
+    <string name="ui_movies_folder">Films</string>
+    <string name="ui_pictures_folder">Images</string>
+    <string name="ui_downloads_folder">Téléchargements</string>
+    <string name="ui_project_total_placeholder">0,0 s au total</string>
+    <string name="ui_project_clips_zero">0 clip</string>
+    <string name="ui_project_selected_zero">0/0 sélectionné(s)</string>
 </resources>
