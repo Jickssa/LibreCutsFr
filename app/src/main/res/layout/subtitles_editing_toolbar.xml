@@ -120,7 +120,7 @@
                     android:padding="8dp"
                     android:scaleType="fitCenter"
                     app:tint="@color/colorPrimary"
-                    android:contentDescription="Change Subtitle File" />
+                    android:contentDescription="@string/ui_change_subtitle_file" />
             </LinearLayout>
 
             <!-- Subtitle Font Row -->
@@ -134,7 +134,7 @@
                 <TextView
                     android:layout_width="60dp"
                     android:layout_height="wrap_content"
-                    android:text="Font"
+                    android:text="@string/ui_font"
                     android:textColor="@color/textColor"
                     android:textSize="14sp"
                     android:fontFamily="sans-serif-medium" />
