@@ -112,7 +112,7 @@
                     android:id="@+id/txtMaskSplit"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/str_split"
+                    android:text="@string/split"
                     android:textSize="11sp"
                     android:textColor="@color/textColor"
                     android:layout_marginTop="6dp" />
