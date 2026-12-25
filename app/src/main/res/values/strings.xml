@@ -360,4 +360,5 @@
     <string name="error_gallery_save">Could not save the processed video to the gallery.</string>
     <string name="error_out_of_memory">The app ran out of memory while processing frames.</string>
     <string name="error_unexpected_crash">An unexpected application error occurred.</string>
+    <string name="ui_font_preview_sample">The quick brown fox jumps over the lazy dog 123</string>
 </resources>
