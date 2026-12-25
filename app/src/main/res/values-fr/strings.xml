@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="str_loop">Boucle</string>
-    <string name="app_name">LibreCuts</string>
+    <string name="app_name">LibreCuts FR</string>
     <string name="trim">Rogner</string>
     <string name="split">Scinder</string>
     <string name="export">Exporter</string>
