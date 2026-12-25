@@ -19,7 +19,7 @@
         <TextView
             android:layout_width="100dp"
             android:layout_height="wrap_content"
-            android:text="Font"
+            android:text="@string/ui_font"
             android:textColor="#FFFFFF"
             android:textSize="14sp" />
         <LinearLayout
@@ -63,7 +63,7 @@
         <TextView
             android:layout_width="100dp"
             android:layout_height="wrap_content"
-            android:text="Opacity"
+            android:text="@string/ui_opacity"
             android:textColor="#FFFFFF"
             android:textSize="14sp" />
         <com.google.android.material.slider.Slider
@@ -87,7 +87,7 @@
         <TextView
             android:layout_width="100dp"
             android:layout_height="wrap_content"
-            android:text="Shadow"
+            android:text="@string/ui_shadow"
             android:textColor="#FFFFFF"
             android:textSize="14sp" />
         <com.google.android.material.slider.Slider
@@ -111,7 +111,7 @@
         <TextView
             android:layout_width="100dp"
             android:layout_height="wrap_content"
-            android:text="Letter Spacing"
+            android:text="@string/ui_letter_spacing"
             android:textColor="#FFFFFF"
             android:textSize="14sp" />
         <com.google.android.material.slider.Slider
@@ -135,7 +135,7 @@
         <TextView
             android:layout_width="100dp"
             android:layout_height="wrap_content"
-            android:text="Line Spacing"
+            android:text="@string/ui_line_spacing"
             android:textColor="#FFFFFF"
             android:textSize="14sp" />
         <com.google.android.material.slider.Slider
@@ -159,7 +159,7 @@
         <TextView
             android:layout_width="100dp"
             android:layout_height="wrap_content"
-            android:text="Alignment"
+            android:text="@string/ui_alignment"
             android:textColor="#FFFFFF"
             android:textSize="14sp" />
         <com.google.android.material.button.MaterialButton
