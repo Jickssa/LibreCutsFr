@@ -22,7 +22,7 @@
             android:src="@drawable/ic_back_24"
             android:padding="8dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Back"
+            android:contentDescription="@string/ui_back"
             app:tint="@color/textColor" />
 
         <TextView
@@ -30,7 +30,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
-            android:text="Import Media"
+            android:text="@string/ui_import_media"
             android:textColor="@color/textColor"
             android:textSize="18sp"
             android:fontFamily="sans-serif-medium" />
@@ -41,7 +41,7 @@
             android:layout_height="40dp"
             android:layout_centerVertical="true"
             android:layout_alignParentEnd="true"
-            android:text="Next"
+            android:text="@string/ui_next"
             android:textColor="@color/onPrimaryContainer"
             android:backgroundTint="@color/colorPrimary"
             app:cornerRadius="20dp"
@@ -90,7 +90,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="TEMPLATE"
+                        android:text="@string/ui_template"
                         android:textColor="@color/colorPrimary"
                         android:textSize="11sp"
                         android:fontFamily="sans-serif-medium"
@@ -134,7 +134,7 @@
                     android:id="@+id/tvProjectTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Project Title"
+                    android:text="@string/ui_project_title"
                     android:textColor="@color/textColor"
                     android:textSize="24sp"
                     android:fontFamily="sans-serif-medium"
@@ -146,7 +146,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="Checking media files..."
+                    android:text="@string/ui_checking_media_files"
                     android:textColor="@color/iconSecondary"
                     android:textSize="13sp"
                     android:fontFamily="sans-serif" />
@@ -165,7 +165,7 @@
                     android:layout_height="wrap_content"
                     android:layout_alignParentStart="true"
                     android:layout_centerVertical="true"
-                    android:text="REQUIREMENTS"
+                    android:text="@string/ui_requirements"
                     android:textColor="@color/textColor"
                     android:textSize="13sp"
                     android:fontFamily="sans-serif-medium"
@@ -220,7 +220,7 @@
                                 android:id="@+id/tvPrimaryTitle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Primary Video"
+                                android:text="@string/ui_primary_video"
                                 android:textColor="@color/textColor"
                                 android:textSize="15sp"
                                 android:fontFamily="sans-serif-medium" />
@@ -276,7 +276,7 @@
                                 android:id="@+id/tvMergedTitle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Additional Clips"
+                                android:text="@string/ui_additional_clips"
                                 android:textColor="@color/textColor"
                                 android:textSize="15sp"
                                 android:fontFamily="sans-serif-medium" />
@@ -332,7 +332,7 @@
                                 android:id="@+id/tvAudioTitle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Audio Tracks"
+                                android:text="@string/ui_audio_tracks"
                                 android:textColor="@color/textColor"
                                 android:textSize="15sp"
                                 android:fontFamily="sans-serif-medium" />
@@ -388,7 +388,7 @@
                                 android:id="@+id/tvOverlaysTitle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Overlays"
+                                android:text="@string/ui_overlays"
                                 android:textColor="@color/textColor"
                                 android:textSize="15sp"
                                 android:fontFamily="sans-serif-medium" />
