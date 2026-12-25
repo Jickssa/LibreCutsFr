@@ -337,4 +337,27 @@
     <string name="toast_no_project_uri">Aucun URI de projet fourni</string>
     <string name="toast_project_parse_failed">Impossible d’analyser le projet</string>
     <string name="toast_project_loading_failed">Erreur lors du chargement du projet</string>
+    <string name="toast_open_link_failed">Impossible d’ouvrir le lien</string>
+    <string name="toast_checking_updates_browser">Recherche des mises à jour dans le navigateur…</string>
+    <string name="ui_version_number">Version %1$s</string>
+    <string name="ui_project_total_duration">%1$s au total</string>
+    <string name="ui_project_clip_count">%1$d clips</string>
+    <string name="ui_all_files_ready">Tous les fichiers sont présents. Vous pouvez commencer le montage.</string>
+    <string name="ui_missing_files">%1$d fichier(s) manquant(s). Touchez les clips ci-dessous pour les remplacer.</string>
+    <string name="ui_recording_tap_stop">Enregistrement… Touchez pour arrêter</string>
+    <string name="ui_tap_start_recording">Touchez pour commencer l’enregistrement</string>
+    <string name="ui_unmute">Réactiver le son</string>
+    <string name="ui_mute">Couper le son</string>
+    <string name="ui_librecuts_default">LibreCuts (par défaut)</string>
+    <string name="ui_unknown_duration">Durée inconnue</string>
+    <string name="ui_error_code_dynamic">Code d’erreur : %1$s</string>
+    <string name="ui_app_version_dynamic">Version de l’application : %1$s</string>
+    <string name="ui_device_dynamic">Appareil : %1$s</string>
+    <string name="ui_android_version_dynamic">Version d’Android : %1$s (API %2$d)</string>
+    <string name="error_ffmpeg_failed">FFmpeg n’a pas réussi à traiter la vidéo.</string>
+    <string name="error_font_missing">Impossible de charger le fichier de police depuis les ressources.</string>
+    <string name="error_file_missing">Le fichier vidéo source est absent ou inaccessible.</string>
+    <string name="error_gallery_save">Impossible d’enregistrer la vidéo traitée dans la galerie.</string>
+    <string name="error_out_of_memory">L’application a manqué de mémoire pendant le traitement des images.</string>
+    <string name="error_unexpected_crash">Une erreur inattendue de l’application est survenue.</string>
 </resources>
