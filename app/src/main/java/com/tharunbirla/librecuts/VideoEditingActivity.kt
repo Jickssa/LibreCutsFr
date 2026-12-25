@@ -725,7 +725,7 @@ class VideoEditingActivity : AppCompatActivity() {
     private fun showProErrorDialog(errorCode: ErrorCode, technicalLog: String) {
         val intent = Intent(this, ErrorDisplayActivity::class.java).apply {
             putExtra("ERROR_CODE", errorCode.code)
-            putExtra("ERROR_DESCRIPTION", errorCode.description)
+            putExtra("ERROR_DESCRIPTION", getString(errorCode.descriptionRes))
             putExtra("ERROR_LOG", technicalLog)
         }
         startActivity(intent)
