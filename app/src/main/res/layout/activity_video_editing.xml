@@ -30,7 +30,7 @@
                 android:src="@drawable/ic_back_24"
                 android:padding="8dp"
                 android:scaleType="fitCenter"
-                android:contentDescription="Back"
+                android:contentDescription="@string/ui_back"
                 app:tint="@color/textColor" />
 
             <!-- Hidden duplicate btnHome kept for backwards binary compatibility -->
@@ -53,7 +53,7 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:padding="8dp"
                 android:scaleType="fitCenter"
-                android:contentDescription="Undo"
+                android:contentDescription="@string/ui_undo"
                 android:layout_marginEnd="6dp"
                 android:alpha="0.5"
                 android:enabled="false"
@@ -67,7 +67,7 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:padding="8dp"
                 android:scaleType="fitCenter"
-                android:contentDescription="Redo"
+                android:contentDescription="@string/ui_redo"
                 android:layout_marginEnd="12dp"
                 android:alpha="0.5"
                 android:enabled="false"
@@ -81,7 +81,7 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:padding="8dp"
                 android:scaleType="fitCenter"
-                android:contentDescription="Preview Render"
+                android:contentDescription="@string/ui_preview_render"
                 android:layout_marginEnd="12dp"
                 android:visibility="gone"
                 app:tint="@color/textColor" />
@@ -266,7 +266,7 @@
                 android:src="@drawable/ic_fullscreen_24"
                 android:padding="6dp"
                 android:scaleType="fitCenter"
-                android:contentDescription="Fullscreen"
+                android:contentDescription="@string/ui_fullscreen"
                 app:tint="@color/textColor" />
         </FrameLayout>
 
@@ -301,7 +301,7 @@
                         android:src="@drawable/ic_expand_24"
                         android:padding="8dp"
                         android:scaleType="fitCenter"
-                        android:contentDescription="Expand Timeline"
+                        android:contentDescription="@string/ui_expand_timeline"
                         app:tint="@color/colorOnSecondary" />
 
                     <ImageButton
@@ -488,7 +488,7 @@
                     android:layout_height="36dp"
                     android:background="@drawable/circle_primary_container"
                     android:src="@drawable/ic_add_24"
-                    android:contentDescription="Add Media"
+                    android:contentDescription="@string/ui_add_media"
                     android:elevation="8dp"
                     android:padding="8dp"
                     app:tint="@color/colorOnPrimary" />
@@ -833,7 +833,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="Canvas"
+                        android:text="@string/ui_canvas"
                         android:textSize="11sp"
                         android:fontFamily="sans-serif-medium"
                         android:textColor="@color/toolTextInactive"/>
@@ -929,7 +929,7 @@
                 android:src="@drawable/ic_fullscreen_exit_24"
                 android:padding="10dp"
                 android:scaleType="fitCenter"
-                android:contentDescription="Exit Fullscreen"
+                android:contentDescription="@string/ui_exit_fullscreen"
                 app:tint="@color/textColor" />
 
             <ImageButton
@@ -942,7 +942,7 @@
                 android:padding="16dp"
                 android:scaleType="fitCenter"
                 android:elevation="8dp"
-                android:contentDescription="Play Pause"
+                android:contentDescription="@string/ui_play_pause"
                 app:tint="@color/onPrimaryContainer" />
 
             <LinearLayout
@@ -992,7 +992,7 @@
                     android:src="@drawable/ic_fullscreen_exit_24"
                     android:padding="6dp"
                     android:scaleType="fitCenter"
-                    android:contentDescription="Exit Fullscreen"
+                    android:contentDescription="@string/ui_exit_fullscreen"
                     app:tint="@color/textColor" />
             </LinearLayout>
         </RelativeLayout>
