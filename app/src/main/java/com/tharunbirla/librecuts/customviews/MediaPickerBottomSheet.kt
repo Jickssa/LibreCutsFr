@@ -48,7 +48,7 @@ class MediaPickerBottomSheet : BottomSheetDialogFragment() {
         val type: MediaType,
         val dateAdded: Long,
         val bucketName: String = "All",
-        val artist: String = "Unknown Artist",
+        val artist: String = "",
         val localFile: File? = null
     )
 
@@ -364,8 +364,8 @@ class MediaPickerBottomSheet : BottomSheetDialogFragment() {
                     val name = cursor.getString(nameColumn) ?: "Media"
                     val dateAdded = cursor.getLong(dateColumn)
                     val duration = if (durationColumn != -1 && !cursor.isNull(durationColumn)) cursor.getLong(durationColumn) else 0L
-                    val bucketName = if (bucketColumn != -1 && !cursor.isNull(bucketColumn)) cursor.getString(bucketColumn) ?: "All Audio" else "All"
-                    val artistName = if (artistColumn != -1 && !cursor.isNull(artistColumn)) cursor.getString(artistColumn) ?: "Unknown Artist" else "Unknown Artist"
+                    val bucketName = if (bucketColumn != -1 && !cursor.isNull(bucketColumn)) cursor.getString(bucketColumn)?.takeIf { it.isNotBlank() } ?: getDefaultAlbumTitle(type) else getDefaultAlbumTitle(type)
+                    val artistName = if (artistColumn != -1 && !cursor.isNull(artistColumn)) cursor.getString(artistColumn)?.takeIf { it.isNotBlank() && it != "<unknown>" } ?: getString(R.string.ui_unknown_artist) else getString(R.string.ui_unknown_artist)
                     val uri = ContentUris.withAppendedId(contentUri, id)
 
                     result.add(
