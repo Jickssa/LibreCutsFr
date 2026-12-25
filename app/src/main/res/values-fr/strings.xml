@@ -360,4 +360,5 @@
     <string name="error_gallery_save">Impossible d’enregistrer la vidéo traitée dans la galerie.</string>
     <string name="error_out_of_memory">L’application a manqué de mémoire pendant le traitement des images.</string>
     <string name="error_unexpected_crash">Une erreur inattendue de l’application est survenue.</string>
+    <string name="ui_font_preview_sample">Portez ce vieux whisky au juge blond qui fume 123</string>
 </resources>
