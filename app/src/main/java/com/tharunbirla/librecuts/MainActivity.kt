@@ -333,7 +333,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         if (tags.isEmpty()) {
-            tags.addAll(listOf("en", "de", "et", "sk", "pt-BR"))
+            tags.addAll(listOf("en", "de", "et", "sk", "pt-BR", "fr"))
         }
 
         val items = tags.map { tag ->
