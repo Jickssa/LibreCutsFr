@@ -89,7 +89,7 @@ class MediaPickerBottomSheet : BottomSheetDialogFragment() {
         } else {
             pbLoading.visibility = View.GONE
             layoutEmptyContainer.visibility = View.VISIBLE
-            tvEmptyState.text = "Permission denied. Grant access or browse folders."
+            tvEmptyState.text = getString(R.string.ui_permission_denied_browse)
             btnGrantPermission.visibility = View.VISIBLE
         }
     }
@@ -233,9 +233,9 @@ class MediaPickerBottomSheet : BottomSheetDialogFragment() {
 
     private fun getDefaultAlbumTitle(type: MediaType): String {
         return when (type) {
-            MediaType.VIDEO -> "All Videos"
-            MediaType.IMAGE -> "All Photos"
-            MediaType.AUDIO -> "All Audio"
+            MediaType.VIDEO -> getString(R.string.ui_all_videos)
+            MediaType.IMAGE -> getString(R.string.ui_all_photos)
+            MediaType.AUDIO -> getString(R.string.ui_all_audio)
         }
     }
 
@@ -281,7 +281,7 @@ class MediaPickerBottomSheet : BottomSheetDialogFragment() {
 
         if (displayedItems.isEmpty()) {
             layoutEmptyContainer.visibility = View.VISIBLE
-            tvEmptyState.text = "No media files found."
+            tvEmptyState.text = getString(R.string.ui_no_media_found)
         } else {
             layoutEmptyContainer.visibility = View.GONE
         }
