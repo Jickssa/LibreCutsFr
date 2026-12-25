@@ -408,4 +408,6 @@
     <string name="ui_project_total_placeholder">0,0 s au total</string>
     <string name="ui_project_clips_zero">0 clip</string>
     <string name="ui_project_selected_zero">0/0 sélectionné(s)</string>
+    <string name="ui_transition_duration_sample">1,0 s</string>
+    <string name="ui_app_icon_description">Icône de l’application LibreCuts</string>
 </resources>
