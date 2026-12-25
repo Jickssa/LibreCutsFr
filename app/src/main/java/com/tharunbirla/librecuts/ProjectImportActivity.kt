@@ -105,14 +105,14 @@ class ProjectImportActivity : AppCompatActivity() {
                     val reqStr = formatDuration(requiredDurationMs)
                     val upStr = formatDuration(uploadedDurationMs)
                     com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
-                        .setTitle("Clip Duration Warning")
-                        .setMessage("Selected clip ($upStr) is shorter than required ($reqStr). Do you want to use it anyway?")
-                        .setPositiveButton("Use Anyway") { _, _ ->
+                        .setTitle(R.string.dialog_clip_duration_warning)
+                        .setMessage(getString(R.string.dialog_clip_too_short, upStr, reqStr))
+                        .setPositiveButton(R.string.action_use_anyway) { _, _ ->
                             dep.currentUri = uri
                             dep.isFound = true
                             updateUi()
                         }
-                        .setNegativeButton("Cancel", null)
+                        .setNegativeButton(R.string.cancel, null)
                         .show()
                 } else {
                     dep.currentUri = uri
@@ -198,7 +198,7 @@ class ProjectImportActivity : AppCompatActivity() {
 
         projectUri = intent.getParcelableExtra("PROJECT_URI")
         if (projectUri == null) {
-            Toast.makeText(this, "No project URI provided", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.toast_no_project_uri, Toast.LENGTH_SHORT).show()
             finish()
             return
         }
@@ -234,14 +234,14 @@ class ProjectImportActivity : AppCompatActivity() {
                     }
                 } else {
                     withContext(Dispatchers.Main) {
-                        Toast.makeText(this@ProjectImportActivity, "Failed to parse project", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this@ProjectImportActivity, R.string.toast_project_parse_failed, Toast.LENGTH_SHORT).show()
                         finish()
                     }
                 }
             } catch (e: Exception) {
                 Log.e(TAG, "Error loading project", e)
                 withContext(Dispatchers.Main) {
-                    Toast.makeText(this@ProjectImportActivity, "Error loading project", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@ProjectImportActivity, R.string.toast_project_loading_failed, Toast.LENGTH_SHORT).show()
                     finish()
                 }
             }
